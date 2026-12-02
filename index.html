@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案｜建設会社 採用LP制作</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1B2430;
+    --navy-deep:#11161F;
+    --yellow:#F5B800;
+    --orange:#E85D2A;
+    --concrete:#D8D4CC;
+    --paper:#F4F1EA;
+    --ink:#2A2E35;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.ox{
+    font-family:'Oswald','Zen Kaku Gothic New',sans-serif;
+  }
+  .jp-heavy{
+    font-family:'Zen Kaku Gothic New',sans-serif;
+    font-weight:900;
+  }
+  img{max-width:100%;display:block;}
+  .stripe{
+    height:14px;
+    background:repeating-linear-gradient(45deg,var(--yellow) 0 18px,var(--navy) 18px 36px);
+  }
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:var(--navy);
+    color:var(--paper);
+    padding:140px 24px 110px;
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(245,184,0,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,184,0,0.06) 1px, transparent 1px);
+    background-size:48px 48px;
+    z-index:-2;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    top:-120px; right:-160px;
+    width:460px;height:460px;
+    background:repeating-linear-gradient(45deg,var(--yellow) 0 22px,transparent 22px 44px);
+    opacity:0.5;
+    transform:rotate(12deg);
+    z-index:-1;
+  }
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--yellow);
+    color:var(--navy-deep);
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    letter-spacing:.12em;
+    font-size:.78rem;
+    padding:8px 18px;
+    border-radius:2px;
+  }
+  .hero h1{
+    margin-top:28px;
+    font-size:clamp(2.1rem,5.6vw,3.6rem);
+    line-height:1.4;
+    max-width:720px;
+  }
+  .hero h1 span{
+    color:var(--yellow);
+  }
+  .hero .sub{
+    margin-top:22px;
+    font-family:'Oswald',sans-serif;
+    letter-spacing:.08em;
+    color:var(--concrete);
+    font-size:1rem;
+    max-width:600px;
+  }
+  .hero .client-tag{
+    margin-top:46px;
+    display:inline-block;
+    border:1px solid rgba(244,241,234,0.3);
+    padding:14px 22px;
+    font-size:.92rem;
+    color:var(--concrete);
+  }
+  .client-tag b{color:var(--yellow);font-weight:700;}
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{
+    padding:100px 0;
+  }
+  .sec-head{
+    margin-bottom:56px;
+  }
+  .sec-head .tag{
+    font-family:'Oswald',sans-serif;
+    color:var(--orange);
+    letter-spacing:.2em;
+    font-size:.82rem;
+    font-weight:600;
+  }
+  .sec-head h2{
+    margin-top:14px;
+    font-size:clamp(1.6rem,3.6vw,2.3rem);
+    line-height:1.5;
+  }
+  .sec-head p.lead{
+    margin-top:18px;
+    max-width:640px;
+    color:#4A4F57;
+  }
+
+  /* ---------- UNDERSTANDING ---------- */
+  .understand{
+    background:var(--paper);
+  }
+  .u-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:40px;
+    align-items:stretch;
+  }
+  .check-list{
+    display:grid;
+    gap:16px;
+  }
+  .check-list li{
+    list-style:none;
+    display:flex;
+    gap:14px;
+    background:#fff;
+    border:1px solid var(--concrete);
+    padding:18px 20px;
+    border-radius:4px;
+  }
+  .check-list li::before{
+    content:"✓";
+    font-family:'Oswald',sans-serif;
+    font-weight:700;
+    color:#fff;
+    background:var(--navy);
+    width:26px;height:26px;
+    flex:none;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:.82rem;
+  }
+  .quote-box{
+    background:var(--navy);
+    color:var(--paper);
+    padding:38px 34px;
+    border-radius:4px;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .quote-box::before{
+    content:"”";
+    position:absolute;
+    top:-10px;left:20px;
+    font-family:'Oswald',sans-serif;
+    font-size:6rem;
+    color:var(--yellow);
+    opacity:.5;
+  }
+  .quote-box p{
+    font-size:1.08rem;
+    line-height:1.9;
+  }
+  .quote-box .who{
+    margin-top:24px;
+    color:var(--yellow);
+    font-family:'Oswald',sans-serif;
+    letter-spacing:.08em;
+    font-size:.85rem;
+  }
+
+  /* ---------- VALUE CARDS ---------- */
+  .value{
+    background:#fff;
+  }
+  .v-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .v-card{
+    border:1px solid var(--concrete);
+    border-top:5px solid var(--yellow);
+    padding:34px 26px;
+    background:var(--paper);
+    border-radius:2px;
+    transition:transform .25s ease;
+  }
+  .v-card:hover{transform:translateY(-6px);}
+  .v-num{
+    font-family:'Oswald',sans-serif;
+    font-size:.78rem;
+    color:var(--orange);
+    letter-spacing:.14em;
+    font-weight:600;
+  }
+  .v-card h3{
+    margin-top:12px;
+    font-size:1.12rem;
+    font-weight:700;
+    font-family:'Zen Kaku Gothic New',sans-serif;
+  }
+  .v-card p{
+    margin-top:12px;
+    font-size:.92rem;
+    color:#4A4F57;
+  }
+
+  /* ---------- FLOW ---------- */
+  .flow{
+    background:var(--navy);
+    color:var(--paper);
+    position:relative;
+  }
+  .flow .sec-head p.lead{color:var(--concrete);}
+  .flow .sec-head .tag{color:var(--yellow);}
+  .timeline{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:0;
+    position:relative;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    top:20px;left:0;right:0;
+    height:2px;
+    background:repeating-linear-gradient(90deg,var(--yellow) 0 10px, transparent 10px 20px);
+  }
+  .step{
+    position:relative;
+    padding:0 14px;
+    text-align:left;
+  }
+  .step .dot{
+    width:42px;height:42px;
+    background:var(--yellow);
+    color:var(--navy-deep);
+    font-family:'Oswald',sans-serif;
+    font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:50%;
+    margin-bottom:22px;
+    position:relative;
+    z-index:2;
+  }
+  .step h3{
+    font-size:1rem;
+    font-family:'Zen Kaku Gothic New',sans-serif;
+    margin-bottom:8px;
+  }
+  .step p{
+    font-size:.85rem;
+    color:var(--concrete);
+  }
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    background:linear-gradient(160deg,var(--yellow) 0%, #F0CF66 55%, var(--paper) 55%);
+    position:relative;
+  }
+  .closing .inner{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  .closing h2{
+    font-size:clamp(1.7rem,4vw,2.4rem);
+    color:var(--navy-deep);
+    line-height:1.5;
+  }
+  .closing .lead{
+    margin-top:18px;
+    color:var(--navy-deep);
+    max-width:460px;
+  }
+  .cta-btn{
+    display:inline-block;
+    margin-top:34px;
+    background:var(--navy);
+    color:#fff;
+    font-family:'Oswald',sans-serif;
+    letter-spacing:.08em;
+    padding:18px 36px;
+    border-radius:2px;
+    text-decoration:none;
+    font-weight:600;
+    box-shadow:6px 6px 0 var(--orange);
+    transition:transform .2s ease;
+  }
+  .cta-btn:hover{transform:translate(-3px,-3px);}
+  .apply-card{
+    background:var(--navy);
+    color:var(--paper);
+    padding:34px 30px;
+    border-radius:4px;
+  }
+  .apply-card h3{
+    font-family:'Oswald',sans-serif;
+    letter-spacing:.08em;
+    color:var(--yellow);
+    font-size:.95rem;
+    margin-bottom:20px;
+  }
+  .apply-card ol{
+    padding-left:20px;
+    display:grid;
+    gap:12px;
+  }
+  .apply-card li{
+    font-size:.92rem;
+  }
+  .apply-card li b{color:var(--yellow);}
+
+  footer{
+    background:var(--navy-deep);
+    color:var(--concrete);
+    text-align:center;
+    padding:34px 20px;
+    font-size:.82rem;
+    letter-spacing:.04em;
+  }
+  footer b{color:var(--yellow);}
+
+  @media(max-width:860px){
+    .u-grid{grid-template-columns:1fr;}
+    .v-grid{grid-template-columns:repeat(2,1fr);}
+    .timeline{grid-template-columns:1fr;gap:34px;}
+    .timeline::before{display:none;}
+    .closing .inner{grid-template-columns:1fr;}
+    .closing{background:linear-gradient(180deg,var(--yellow) 0%, #F0CF66 40%, var(--paper) 40%);}
+  }
+  @media(max-width:520px){
+    .v-grid{grid-template-columns:1fr;}
+    .hero{padding:110px 20px 80px;}
+    section{padding:70px 0;}
+  }
+</style>
+</head>
+<body>
+
+<div class="stripe"></div>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="badge">KAIROS — PROPOSAL</span>
+    <h1 class="jp-heavy">現場で働く人の表情を、<br><span>はたらく前の</span>人に届ける。</h1>
+    <p class="sub ox">BUILD THE BRIDGE BETWEEN THE SITE AND THE FUTURE CREW.</p>
+    <div class="client-tag">
+      SNSラボ2026 様｜建設会社 採用LP制作のご依頼に対する<br>
+      <b>Kairos（Web制作・システム開発チーム）</b> からのご提案資料です。
+    </div>
+  </div>
+</section>
+
+<div class="stripe"></div>
+
+<section class="understand">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">UNDERSTANDING</span>
+      <h2 class="jp-heavy">いただいた要件、しっかり拝見しました。</h2>
+      <p class="lead">採用支援を軸にされているSNSラボ2026様から継続的にご依頼いただく案件として、「現場」と「これから現場に立つ人」の間にある距離を、1本のLPで縮める。それが今回求められていることだと理解しています。</p>
+    </div>
+    <div class="u-grid">
+      <ul class="check-list">
+        <li>建設会社の採用LP／全7セクション構成での制作</li>
+        <li>ワイヤーフレーム・ラフ案・画像・文章は支給済み、サーバー／ドメインも準備済み</li>
+        <li>ターゲットは20〜40代。未経験からの転職層も意識した安心感の演出が必要</li>
+        <li>デザイン・コーディング・レスポンシブ対応まで一貫対応</li>
+        <li>単発でなく、継続的なご依頼を前提としたお付き合い</li>
+      </ul>
+      <div class="quote-box">
+        <p>「ラフ案を忠実に再現する」だけで終わらせず、建設現場らしい力強さと、未経験者でも安心できる柔らかさ。この相反する2つの温度を、配色とタイポグラフィの設計で両立させます。</p>
+        <div class="who">KAIROS DESIGN NOTE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="value">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag" style="color:var(--orange)">WHAT WE PROVIDE</span>
+      <h2 class="jp-heavy">Kairosがご提供できること</h2>
+      <p class="lead">支給いただく素材の価値を最大限に引き出し、継続的なご依頼にも耐えうる設計で制作します。</p>
+    </div>
+    <div class="v-grid">
+      <div class="v-card">
+        <div class="v-num">01 / DESIGN</div>
+        <h3>ラフ案を活かした採用特化デザイン</h3>
+        <p>支給いただくワイヤー・ラフ案の意図を汲み取りながら、20〜40代の転職検討層に響く「信頼感」と「現場のリアルさ」を両立したビジュアルに仕上げます。</p>
+      </div>
+      <div class="v-card">
+        <div class="v-num">02 / CODE</div>
+        <h3>崩れにくい実装とレスポンシブ対応</h3>
+        <p>スマホからの応募が主戦場となる採用LP。表示崩れ・タップしづらさを徹底的に潰し、どの端末でも同じ熱量で情報が伝わるコーディングを行います。</p>
+      </div>
+      <div class="v-card">
+        <div class="v-num">03 / STRUCTURE</div>
+        <h3>継続依頼を見据えた保守性</h3>
+        <p>今回限りではなく、次の案件・次の求人でも流用しやすいよう、クラス設計やコードの可読性にこだわり、将来の修正コストを下げます。</p>
+      </div>
+      <div class="v-card">
+        <div class="v-num">04 / SPEED</div>
+        <h3>素材支給済みを前提とした速い着手</h3>
+        <p>画像・文章・ワイヤーが揃っている前提のご依頼のため、認識合わせの時間を最小限にし、早期の初稿提示が可能です。</p>
+      </div>
+      <div class="v-card">
+        <div class="v-num">05 / COMMUNICATION</div>
+        <h3>柔軟なやり取りと見積もりの透明性</h3>
+        <p>対応範囲・稼働時間・見積もりを最初に明確化し、追加対応が発生した場合も都度すり合わせながら進めるので、認識のズレが生まれません。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flow">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">PROCESS</span>
+      <h2 class="jp-heavy">進め方・スケジュールイメージ</h2>
+      <p class="lead">素材支給済みの前提であれば、着手からおよそ1〜2週間での初稿提示を想定しています。</p>
+    </div>
+    <div class="timeline">
+      <div class="step">
+        <div class="dot ox">1</div>
+        <h3>ヒアリング</h3>
+        <p>ラフ案・支給素材の確認、デザインの方向性すり合わせ</p>
+      </div>
+      <div class="step">
+        <div class="dot ox">2</div>
+        <h3>デザイン制作</h3>
+        <p>7セクション分のビジュアルデザインを作成、トンマナ確認</p>
+      </div>
+      <div class="step">
+        <div class="dot ox">3</div>
+        <h3>フィードバック反映</h3>
+        <p>ご確認いただいた修正点を反映し、デザインを確定</p>
+      </div>
+      <div class="step">
+        <div class="dot ox">4</div>
+        <h3>コーディング</h3>
+        <p>レスポンシブ対応を含めた実装、表示確認</p>
+      </div>
+      <div class="step">
+        <div class="dot ox">5</div>
+        <h3>納品・継続のご相談</h3>
+        <p>サーバーへの設置確認後に納品。次回案件のご相談も歓迎です</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <div class="inner">
+      <div>
+        <h2 class="jp-heavy">一緒に、<br>良い出会いをつくるLPを。</h2>
+        <p class="lead">現場を支える方々と、これから現場に立つ方々。その出会いの入口になるLPを、丁寧に形にします。継続的なご依頼先として、まずは本案件からお任せください。</p>
+        <a href="#" class="cta-btn">応募フォームへ進む ＞</a>
+      </div>
+      <div class="apply-card">
+        <h3 class="ox">APPLICATION / 応募時にお伝えすること</h3>
+        <ol>
+          <li><b>01</b> フルネーム</li>
+          <li><b>02</b> デザイン対応範囲（デザイン／コーディング／両方）</li>
+          <li><b>03</b> デザイン歴（未経験の場合はその旨も記載）</li>
+          <li><b>04</b> ポートフォリオ（なければその旨をご相談ください）</li>
+          <li><b>05</b> 見積もり（5万円〜10万円の予算を踏まえたご提案）</li>
+          <li><b>06</b> 稼働時間（週あたりの対応可能時間）</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe"></div>
+
+<footer>
+  <b>Kairos</b>｜Web制作・システム開発チーム　— SNSラボ2026様 建設会社採用LP制作案件 ご提案資料
+</footer>
+
+</body>
+</html>
